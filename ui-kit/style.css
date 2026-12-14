@@ -50,3 +50,426 @@ img {
     max-width: 100%;
     display: block;
 }
+
+
+/* 
+   ESTRUCTURA GENERAL Y ENCABEZADO
+ */
+
+/* Contenedor principal */
+.container {
+    width: min(90%, 1100px);
+    margin: 0 auto;
+}
+
+/* Encabezado */
+.header {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 35px 0;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.header p {
+    margin: 8px 0 0;
+    font-size: 1rem;
+}
+
+/* Introducción */
+.intro {
+    padding: 35px 0 20px;
+}
+
+.intro h2 {
+    color: var(--color-text);
+    font-size: 1.7rem;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    color: var(--color-text-light);
+    max-width: 750px;
+}
+
+/* Secciones de componentes */
+.component-section {
+    background-color: var(--color-white);
+    padding: 25px;
+    margin: 25px 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+}
+
+.component-section h2 {
+    color: var(--color-text);
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.component-section > p {
+    color: var(--color-text-light);
+    margin-top: 0;
+}
+
+
+/* 
+   COMPONENTE: BOTONES
+ */
+
+/* Estilos compartidos */
+.btn {
+    display: inline-block;
+    padding: 11px 22px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-medium);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.2s ease;
+}
+
+/* Botón primario */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Botón secundario */
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+    border-color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: #C4E8F8;
+}
+
+/* Botón de peligro */
+.btn-danger {
+    background-color: var(--color-error);
+    color: var(--color-white);
+}
+
+.btn-danger:hover {
+    background-color: #A92F2F;
+}
+
+/* Estado de enfoque accesible */
+.btn:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+/* Efecto al presionar */
+.btn:active {
+    transform: scale(0.97);
+}
+
+
+/* 
+   COMPONENTE: FORMULARIOS
+ */
+
+.form-demo {
+    max-width: 650px;
+    margin-top: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: var(--color-text);
+}
+
+/* Campos de texto y listas desplegables */
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: var(--color-white);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Estado de enfoque */
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 0 0 4px rgba(85, 184, 232, 0.20);
+}
+
+/* Texto de ejemplo */
+.form-group input::placeholder {
+    color: #8AA1AE;
+    opacity: 1;
+}
+
+/* Indicador para campos obligatorios */
+.form-group input:required,
+.form-group select:required {
+    border-left: 3px solid var(--color-primary);
+}
+
+
+/* 
+   TARJETAS (CARDS)
+ */
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.animal-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.animal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(36, 70, 91, 0.15);
+}
+
+/* Encabezado de la tarjeta */
+.animal-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px;
+    background-color: var(--color-secondary);
+}
+
+.animal-card-header h3 {
+    margin: 0;
+    color: var(--color-text);
+}
+
+/* Información del animal */
+.animal-card-body {
+    padding: 18px;
+}
+
+.animal-card-body p {
+    margin: 8px 0;
+    color: var(--color-text-light);
+}
+
+.animal-card-body strong {
+    color: var(--color-text);
+}
+
+/* Pie de la tarjeta */
+.animal-card-footer {
+    padding: 0 18px 18px;
+}
+
+
+/* 
+   ALERTAS Y BADGES
+ */
+
+/* Estilo compartido */
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Niveles de urgencia */
+.badge-high {
+    background-color: #FCE4E4;
+    color: #A52D35;
+}
+
+.badge-medium {
+    background-color: #FFF0D5;
+    color: #895500;
+}
+
+.badge-low {
+    background-color: #DDF3E5;
+    color: #176B3A;
+}
+
+/* Estados del rescate */
+.badge-treatment {
+    background-color: #DDF3FC;
+    color: #17658D;
+}
+
+.badge-success {
+    background-color: #DDF3E5;
+    color: #176B3A;
+}
+
+.badge-pending {
+    background-color: #F0E9FC;
+    color: #68469B;
+}
+
+/* Distribución de demostraciones */
+.component-demo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+
+/* 
+   PIE DE PÁGINA
+ */
+
+.footer {
+    background-color: var(--color-text);
+    color: var(--color-white);
+    padding: 25px 15px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.footer p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+
+/* 
+   SELECTORES AVANZADOS
+ */
+
+/* Selector de atributo: campos de texto */
+input[type="text"] {
+    appearance: none;
+}
+
+/* Selector de hermanos: separación entre campos */
+.form-group + .form-group {
+    margin-top: 5px;
+}
+
+/* Selector :not(): elementos que no sean botones de peligro */
+.btn:not(.btn-danger) {
+    letter-spacing: 0.2px;
+}
+
+/* Selector :focus-visible: navegación con teclado */
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: 2px;
+}
+
+/* 
+   DISEÑO RESPONSIVE
+ */
+
+/* Tabletas y pantallas medianas */
+@media (max-width: 768px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .component-section {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 1.7rem;
+    }
+
+    .intro h2 {
+        font-size: 1.45rem;
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .header {
+        padding: 25px 10px;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .component-section {
+        padding: 16px;
+        margin: 18px 0;
+    }
+
+    .component-demo {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .component-demo .btn {
+        width: 100%;
+    }
+
+    .animal-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* Respeto a usuarios que prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
