@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportar un Animal - Adopta una Mascota</title>
+
+    <link rel="stylesheet" href="ui-kit/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h1>REPORTAR UN ANIMAL</h1>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="reportar.html">Reportar un rescate</a></li>
+                <li><a href="rescates.html">Rescata una mascota</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page-container">
+
+        <section class="form-section">
+            <article class="content-card">
+
+                <h2>Formulario de reporte</h2>
+
+                <p>
+                    Por favor, complete el siguiente formulario para reportar un animal que necesite rescate. Asegúrese de proporcionar información precisa y detallada para que podamos ayudar de la mejor manera posible.
+                </p>
+
+                <form action="#" method="post" class="form-demo">
+
+                    <div class="form-group">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edad">Edad:</label>
+                        <input type="number" id="edad" name="edad" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="especie">Especie:</label>
+                        <select id="especie" name="especie" required>
+                            <option value="">Seleccione una especie</option>
+                            <option value="perro">Perro</option>
+                            <option value="gato">Gato</option>
+                            <option value="fauna-silvestre">Fauna silvestre</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoria">Categoría:</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Seleccione una categoría</option>
+                            <option value="abandonado">Animal abandonado</option>
+                            <option value="herido">Animal herido</option>
+                            <option value="maltratado">Animal maltratado</option>
+                            <option value="extraviado">Animal extraviado</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">Descripción:</label>
+                        <textarea id="descripcion" name="descripcion" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="salud">Estado de salud:</label>
+                        <textarea id="salud" name="salud" rows="3" required></textarea>
+                    </div>
+
+                    <fieldset class="form-group urgency-group">
+                        <legend>Nivel de urgencia:</legend>
+
+                        <label>
+                            <input type="radio" name="urgencia" value="baja" required>
+                            Baja
+                        </label>
+
+                        <label>
+                            <input type="radio" name="urgencia" value="media">
+                            Media
+                        </label>
+
+                        <label>
+                            <input type="radio" name="urgencia" value="alta">
+                            Alta
+                        </label>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Reportar</button>
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    </div>
+
+                </form>
+
+            </article>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Derechos reservados © 2026, Futura Ing. Isabel Proaño</p>
+    </footer>
+
+</body>
+</html>
