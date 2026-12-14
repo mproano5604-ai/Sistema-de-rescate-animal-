@@ -719,3 +719,54 @@ body {
     background-color: var(--color-secondary);
     color: var(--color-primary-dark);
 }
+
+
+/* Tabla de casos de rescate */
+.table-section {
+    margin: 30px 0;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.rescue-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: var(--color-white);
+}
+
+.rescue-table caption {
+    padding: 10px;
+    font-weight: bold;
+    color: var(--color-text);
+    text-align: left;
+}
+
+.rescue-table th,
+.rescue-table td {
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    text-align: left;
+}
+
+.rescue-table th {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.rescue-table tbody tr:nth-child(even) {
+    background-color: var(--color-secondary);
+}
+
+@media (max-width: 768px) {
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .rescue-table {
+        min-width: 650px;
+    }
+}
