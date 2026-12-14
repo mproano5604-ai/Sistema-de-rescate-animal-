@@ -473,3 +473,249 @@ select:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* 
+   DISEÑO DEL SISTEMA ADOPTA UNA MASCOTA
+ */
+
+/* Estructura general */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Encabezado */
+
+.site-header {
+    background-color: var(--color-white);
+    padding: 25px 5%;
+    box-shadow: var(--shadow-card);
+    border-bottom: 3px solid var(--color-primary);
+}
+
+.site-header h1 {
+    color: var(--color-text);
+    text-align: center;
+    margin: 10px 0 25px;
+}
+
+/* Navegación */
+
+.main-nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.main-nav a {
+    display: block;
+    text-decoration: none;
+    color: var(--color-text);
+    background-color: var(--color-secondary);
+    padding: 10px 18px;
+    border-radius: var(--radius-medium);
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.main-nav a:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* Contenido principal */
+
+.page-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+    flex: 1;
+}
+
+.intro-section {
+    margin-bottom: 25px;
+}
+
+.mission-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* Tarjetas de contenido */
+
+.content-card {
+    background-color: var(--color-white);
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border);
+}
+
+.content-card h2 {
+    color: var(--color-primary-dark);
+    margin-top: 0;
+}
+
+/* Formularios */
+
+.form-section {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.form-demo {
+    width: 100%;
+    max-width: 100%;
+}
+
+.form-group textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 0 0 4px rgba(85, 184, 232, 0.20);
+}
+
+.urgency-group {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    padding: 15px;
+}
+
+.urgency-group legend {
+    font-weight: 600;
+    padding: 0 8px;
+}
+
+.urgency-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 15px 8px 0;
+}
+
+.urgency-group input[type="radio"] {
+    width: auto;
+    accent-color: var(--color-primary-dark);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Pie de página */
+
+.site-footer {
+    background-color: var(--color-text);
+    color: var(--color-white);
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* Diseño adaptable: tabletas */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        padding: 20px 4%;
+    }
+
+    .site-header h1 {
+        font-size: 24px;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .main-nav li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .main-nav a {
+        width: 100%;
+    }
+
+    .mission-section {
+        grid-template-columns: 1fr;
+    }
+
+    .page-container {
+        width: 92%;
+        margin: 25px auto;
+    }
+}
+
+/* Diseño adaptable: celulares */
+
+@media (max-width: 480px) {
+
+    .site-header h1 {
+        font-size: 20px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .page-container {
+        width: 94%;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
+/* Encabezado celeste y navegación */
+
+.site-header {
+    background-color: var(--color-primary);
+    border-bottom: 3px solid var(--color-primary-dark);
+}
+
+.site-header h1 {
+    color: var(--color-white);
+}
+
+.main-nav a {
+    background-color: var(--color-white);
+    color: var(--color-text);
+}
+
+.main-nav a:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-primary-dark);
+}
