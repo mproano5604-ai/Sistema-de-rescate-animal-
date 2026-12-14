@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biblioteca de componentes UI Kit para el sistema de gestión de rescates animales.">
+    <title>System Design SAA</title>
+
+    <!-- Hoja de estilos del proyecto -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Encabezado principal -->
+    <header class="header">
+        <div class="container">
+            <h1>Sistema Adopta un Animal</h1>
+            <p>Bienvenidos a la Biblioteca de componentes de interfaz de usuario</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Introducción -->
+        <section class="intro">
+            <h2>Design System</h2>
+            <p>
+                Aquí encontrarás los componentes reutilizables que se utilizará
+                para craer y diseñar visualmente el sistema de gestión de 
+                rescates de los animales. Esos componentes son:
+            </p>
+        </section>
+
+        <!-- 1. BOTONES -->
+        <section class="component-section">
+            <h2>1. Botones</h2>
+            <p>Servirá ara ejecutar acciones dentro del sistema. Tendrá tres botones:</p>
+
+            <div class="component-demo">
+                <button type="button" class="btn btn-primary">
+                    Registrar rescate
+                </button>
+
+                <button type="button" class="btn btn-secondary">
+                    Consultar casos
+                </button>
+
+                <button type="button" class="btn btn-danger">
+                    Eliminar registro
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. FORMULARIOS -->
+        <section class="component-section">
+            <h2>2. Formularios</h2>
+            <p>Este se utilizará para ingresar y seleccionar información del animal. Como:</p>
+
+            <form class="form-demo">
+
+                <div class="form-group">
+                    <label for="animal-name">Nombre del animal</label>
+                    <input
+                        type="text"
+                        id="animal-name"
+                        name="animal-name"
+                        placeholder="Ej. Toby"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="species">Especie</label>
+                    <select id="species" name="species">
+                        <option value="">Seleccione una especie</option>
+                        <option value="perro">Perro</option>
+                        <option value="gato">Gato</option>
+                        <option value="fauna">Fauna silvestre</option>
+                        <option value="fauna">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Descripción del caso</label>
+                    <input
+                        type="text"
+                        id="description"
+                        name="description"
+                        placeholder="Describa la situación actual del animal"
+                    >
+                </div>
+
+            </form>
+        </section>
+
+        <!-- 3. TARJETAS -->
+        <section class="component-section">
+            <h2>3. Tarjetas (Cards)</h2>
+            <p>Las tarjetas permitirá visualizar información de los animales rescatados. Por ejemplo:</p>
+
+            <div class="card-container">
+
+                <article class="animal-card">
+                    <div class="animal-card-header">
+                        <h3>Toby</h3>
+                        <span class="badge badge-high">Estado crítico</span>
+                    </div>
+
+                    <div class="animal-card-body">
+                        <p><strong>Especie:</strong> Perro</p>
+                        <p><strong>Edad:</strong> 5 años</p>
+                        <p><strong>Ubicación:</strong> Santo Domingo</p>
+                        <p><strong>Descripción:</strong> Animal rescatado
+                            con una lesión en una de sus patas.</p>
+                    </div>
+
+                    <div class="animal-card-footer">
+                        <span class="badge badge-treatment">
+                            En tratamiento
+                        </span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 4. ALERTAS Y BADGES -->
+        <section class="component-section">
+            <h2>4. Alertas y Badges</h2>
+            <p>Las alertas son importantes, ya que las etiquetas visuales permiten identificar la urgencia y el estado de los casos.</p>
+
+            <div class="component-demo">
+                <span class="badge badge-high">Estado crítico</span>
+                <span class="badge badge-medium">Estado moderado</span>
+                <span class="badge badge-low">Estado estable</span>
+            </div>
+
+            <div class="component-demo">
+                <span class="badge badge-treatment">En tratamiento</span>
+                <span class="badge badge-success">Adoptado</span>
+                <span class="badge badge-pending">Pendiente</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <p>Derechos reservados &copy;2026 Futura Ing. Isabel Proaño</p>
+    </footer>
+
+</body>
+</html>

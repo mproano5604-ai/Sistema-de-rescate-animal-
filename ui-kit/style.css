@@ -1,0 +1,52 @@
+/* Colores a utilizar */
+:root {
+    /* Colores corporativos */
+    --color-primary: #55B8E8;
+    --color-primary-dark: #2796CC;
+    --color-secondary: #DDF3FC;
+    --color-white: #FFFFFF;
+
+    /* Colores de texto */
+    --color-text: #24465B;
+    --color-text-light: #617D8D;
+
+    /* Colores de estado */
+    --color-success: #3D9568;
+    --color-error: #C94343;
+    --color-warning: #E9A23B;
+
+    /* Fondos y bordes */
+    --color-background: #F2F8FC;
+    --color-border: #D5E7F0;
+
+    /* Sombras */
+    --shadow-card: 0 4px 12px rgba(36, 70, 91, 0.10);
+
+    /* Bordes redondeados */
+    --radius-small: 6px;
+    --radius-medium: 12px;
+    --radius-large: 18px;
+}
+
+/* Configuración general del modelo de cajas */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Tipografía y estilos base */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+/* Imágenes adaptables */
+img {
+    max-width: 100%;
+    display: block;
+}
