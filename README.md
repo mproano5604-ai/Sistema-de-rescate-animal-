@@ -138,6 +138,12 @@ Al enviar el ejemplo de registro con `edad` igual a `-3` y `urgencia` igual a `e
 ```
 
 ## Evidencias de las pruebas
+### Ejecución del servidor y conexión con MongoDB
+
+Se inició el servidor Express mediante Nodemon y se comprobó
+la conexión con la base de datos adopta_mascota.
+
+![Ejecución del servidor](docs/capturas/servidor.png)
 
 En MongoDB Compass, abre la base `adopta_mascota` y la colección `animales`. Compara el campo `_id` de cada documento con el que devuelve la API.
 
