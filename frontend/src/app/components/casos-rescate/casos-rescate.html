@@ -1,0 +1,277 @@
+<section class="pagina-casos">
+
+  <div class="encabezado-casos">
+
+    <div>
+      <h2>Casos de rescate</h2>
+      <p>Consulta y administra los animales registrados.</p>
+    </div>
+
+    <a routerLink="/reportar" class="btn btn-primary">
+      + Nuevo reporte
+    </a>
+
+  </div>
+
+  @if (mensaje()) {
+
+    <div class="aviso-exito" role="status">
+      ✓ {{ mensaje() }}
+    </div>
+
+  }
+
+  @if (error()) {
+
+    <div class="aviso-error" role="alert">
+
+      <p>{{ error() }}</p>
+
+      <button class="btn btn-primary"
+              (click)="cargarAnimales()">
+        Recargar registros
+      </button>
+
+    </div>
+
+  }
+
+  <!-- Buscador y filtros -->
+
+  <section class="filtros">
+
+    <div class="campo-filtro">
+
+      <label for="busqueda">Buscar animal</label>
+
+      <input
+        id="busqueda"
+        type="search"
+        placeholder="Nombre o descripción..."
+        [ngModel]="busqueda()"
+        (ngModelChange)="busqueda.set($event)">
+
+    </div>
+
+    <div class="campo-filtro">
+
+      <label for="especie">Especie</label>
+
+      <select
+        id="especie"
+        [ngModel]="especie()"
+        (ngModelChange)="especie.set($event)">
+
+        <option value="">Todas</option>
+        <option value="perro">Perro</option>
+        <option value="gato">Gato</option>
+        <option value="fauna-silvestre">Fauna silvestre</option>
+        <option value="otro">Otro</option>
+
+      </select>
+
+    </div>
+
+    <div class="campo-filtro">
+
+      <label for="estado">Estado</label>
+
+      <select
+        id="estado"
+        [ngModel]="estado()"
+        (ngModelChange)="estado.set($event)">
+
+        <option value="">Todos</option>
+        <option value="Reportado">Reportado</option>
+        <option value="Rescatado">Rescatado</option>
+        <option value="En tratamiento">En tratamiento</option>
+        <option value="En adopción">En adopción</option>
+        <option value="Adoptado">Adoptado</option>
+
+      </select>
+
+    </div>
+
+    <button
+      class="btn btn-secondary"
+      (click)="limpiarFiltros()">
+      Limpiar filtros
+    </button>
+
+  </section>
+
+  @if (cargando()) {
+
+    <p class="sin-resultados">
+      Cargando animales...
+    </p>
+
+  } @else if (!error() || animales().length > 0) {
+
+    <div class="resultado">
+
+      <h3>Animales registrados</h3>
+
+      <span>
+        {{ animalesFiltrados().length }}
+        {{ animalesFiltrados().length === 1 ? 'caso' : 'casos' }}
+      </span>
+
+    </div>
+
+    <div class="contenedor-tarjetas">
+
+      @for (animal of animalesFiltrados(); track animal._id) {
+
+        <article class="tarjeta-caso">
+
+          <div class="cabecera-animal">
+
+            <div class="imagen-animal">
+              {{ obtenerIcono(animal.especie) }}
+            </div>
+
+            <div>
+              <h3>{{ animal.nombre }}</h3>
+
+              <p>
+                {{ animal.especie.replace('-', ' ') | titlecase }}
+                · {{ animal.edad }}
+                {{ animal.edad === 1 ? 'año' : 'años' }}
+              </p>
+            </div>
+
+          </div>
+
+          <div class="detalle">
+
+            <div class="fila">
+
+              <strong>Categoría</strong>
+
+              <span>{{ animal.categoria | titlecase }}</span>
+
+            </div>
+
+            <div class="fila">
+
+              <strong>Urgencia</strong>
+
+              <span class="etiqueta"
+                    [class.baja]="animal.urgencia === 'baja'"
+                    [class.media]="animal.urgencia === 'media'"
+                    [class.alta]="animal.urgencia === 'alta'">
+
+                {{ animal.urgencia | titlecase }}
+
+              </span>
+
+            </div>
+
+            <div class="fila">
+
+              <strong>Estado</strong>
+
+              <span class="etiqueta estado">
+                {{ animal.estado }}
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="texto-caso">
+
+            <h4>Descripción</h4>
+            <p>{{ animal.descripcion }}</p>
+
+            <h4>Estado de salud</h4>
+            <p>{{ animal.salud }}</p>
+
+          </div>
+
+          <div class="acciones">
+
+            <a
+              [routerLink]="['/editar', animal._id]"
+              class="boton-editar">
+              Editar
+            </a>
+
+            <button
+              class="boton-eliminar"
+              (click)="confirmarEliminacion(animal)">
+              Eliminar
+            </button>
+
+          </div>
+
+        </article>
+
+      } @empty {
+
+        <div class="sin-resultados">
+
+          <h3>No se encontraron animales</h3>
+
+          <p>Revise los filtros o registre un nuevo caso.</p>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</section>
+
+<!-- Ventana de confirmación -->
+
+@if (seleccionado(); as animal) {
+
+  <div class="fondo-modal">
+
+    <section
+      class="ventana-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-eliminar">
+
+      <div class="icono-alerta">⚠️</div>
+
+      <h3 id="titulo-eliminar">
+        ¿Eliminar registro?
+      </h3>
+
+      <p>
+        Está a punto de eliminar el registro de
+        <strong>{{ animal.nombre }}</strong>.
+        Esta acción no se puede deshacer.
+      </p>
+
+      <div class="acciones">
+
+        <button
+          class="btn btn-secondary"
+          [disabled]="eliminando()"
+          (click)="cancelarEliminacion()">
+          Cancelar
+        </button>
+
+        <button
+          class="boton-eliminar"
+          [disabled]="eliminando()"
+          (click)="eliminarAnimal()">
+
+          {{ eliminando() ? 'Eliminando...' : 'Eliminar' }}
+
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+}

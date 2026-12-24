@@ -1,0 +1,147 @@
+<section class="bienvenida">
+
+  <div>
+    <h2>Una segunda oportunidad para cada mascota</h2>
+
+    <p>
+      Registra, consulta y realiza el seguimiento
+      de los animales que necesitan ayuda.
+    </p>
+  </div>
+
+  <a routerLink="/reportar" class="btn btn-primary">
+    + Reportar un animal
+  </a>
+
+</section>
+
+@if (cargando()) {
+
+  <p class="mensaje">Cargando información...</p>
+
+} @else if (error()) {
+
+  <div class="mensaje-error">
+    <p>{{ error() }}</p>
+
+    <button class="btn btn-primary"
+            (click)="cargarAnimales()">
+      Reintentar
+    </button>
+  </div>
+
+} @else {
+
+  <section class="estadisticas">
+
+    <article class="estadistica">
+      <span class="icono">🐾</span>
+      <h3>{{ totalAnimales() }}</h3>
+      <p>Animales registrados</p>
+    </article>
+
+    <article class="estadistica">
+      <span class="icono">📋</span>
+      <h3>{{ reportados() }}</h3>
+      <p>Casos reportados</p>
+    </article>
+
+    <article class="estadistica">
+      <span class="icono">🩺</span>
+      <h3>{{ tratamiento() }}</h3>
+      <p>En tratamiento</p>
+    </article>
+
+    <article class="estadistica">
+      <span class="icono">🏠</span>
+      <h3>{{ adopcion() }}</h3>
+      <p>En adopción</p>
+    </article>
+
+  </section>
+
+  <section class="seccion-recientes">
+
+    <div class="encabezado-seccion">
+
+      <h2>Últimos animales registrados</h2>
+
+      <a routerLink="/rescates" class="enlace">
+        Ver todos →
+      </a>
+
+    </div>
+
+    <div class="tarjetas-animales">
+
+      @for (animal of recientes(); track animal._id) {
+
+        <article class="tarjeta-animal">
+
+          <div class="animal-icono">
+            {{ obtenerIcono(animal.especie) }}
+          </div>
+
+          <h3>{{ animal.nombre }}</h3>
+
+          <p class="especie">
+            {{ animal.especie }} ·
+            {{ animal.edad }}
+            {{ animal.edad === 1 ? 'año' : 'años' }}
+          </p>
+
+          <p class="descripcion">
+            {{ animal.descripcion }}
+          </p>
+
+          <span class="estado">
+            {{ animal.estado }}
+          </span>
+
+        </article>
+
+      } @empty {
+
+        <p>Todavía no existen animales registrados.</p>
+
+      }
+
+    </div>
+
+  </section>
+
+}
+
+<section class="informacion">
+
+  <article class="content-card">
+    <h2>Nuestra historia</h2>
+
+    <p>
+      Adopta una Mascota nace de la necesidad de brindar
+      ayuda a los animales que se encuentran en situación
+      de abandono o vulnerabilidad.
+    </p>
+  </article>
+
+  <article class="content-card">
+    <h2>Misión</h2>
+
+    <p>
+      Promover el rescate, cuidado y adopción responsable
+      de los animales, fomentando el respeto y la protección
+      de la vida animal.
+    </p>
+  </article>
+
+  <article class="content-card">
+    <h2>Visión</h2>
+
+    <p>
+      Ser una organización autosustentable, reconocida como
+      referente en bienestar animal, responsable del cambio
+      en la relación humano – animal en el Ecuador.
+    </p>
+  </article>
+
+</section>

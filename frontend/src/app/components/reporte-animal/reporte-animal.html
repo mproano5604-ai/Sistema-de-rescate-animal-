@@ -1,0 +1,267 @@
+<section class="pagina-reporte">
+
+  <div class="titulo-reporte">
+
+    <h2>
+      {{ id ? 'Editar reporte' : 'Reportar un animal' }}
+    </h2>
+
+    <p>
+      Completa la información para facilitar el seguimiento
+      y cuidado del animal.
+    </p>
+
+  </div>
+
+  @if (mensaje()) {
+
+    <div class="aviso-exito" role="status">
+
+      <strong>✓ {{ mensaje() }}</strong>
+
+      <a routerLink="/rescates">
+        Consultar registros
+      </a>
+
+    </div>
+
+  }
+
+  @if (error()) {
+
+    <div class="aviso-error" role="alert">
+      {{ error() }}
+    </div>
+
+  }
+
+  @if (cargando()) {
+
+    <p>Cargando información del animal...</p>
+
+  } @else if (!errorCarga()) {
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="guardar()"
+      class="formulario-reporte"
+      novalidate>
+
+      <div class="cabecera-formulario">
+
+        <span class="icono-formulario">🐾</span>
+
+        <div>
+
+          <h3>Información del animal</h3>
+
+          <p>Los campos con * son obligatorios.</p>
+
+        </div>
+
+      </div>
+
+      <div class="grupo-doble">
+
+        <div class="campo">
+
+          <label for="nombre">Nombre *</label>
+
+          <input
+            id="nombre"
+            type="text"
+            formControlName="nombre"
+            placeholder="Ej. Luna"
+            maxlength="80">
+
+          @if (campoInvalido('nombre')) {
+            <small>Ingrese un nombre de 2 a 80 caracteres.</small>
+          }
+
+        </div>
+
+        <div class="campo">
+
+          <label for="edad">Edad en años *</label>
+
+          <input
+            id="edad"
+            type="number"
+            formControlName="edad"
+            min="0"
+            step="any"
+            placeholder="Edad aproximada">
+
+          @if (campoInvalido('edad')) {
+            <small>Ingrese una edad igual o mayor a cero.</small>
+          }
+
+        </div>
+
+      </div>
+
+      <div class="grupo-doble">
+
+        <div class="campo">
+
+          <label for="especie">Especie *</label>
+
+          <select id="especie" formControlName="especie">
+
+            <option value="">Seleccione una especie</option>
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+            <option value="fauna-silvestre">Fauna silvestre</option>
+            <option value="otro">Otro</option>
+
+          </select>
+
+          @if (campoInvalido('especie')) {
+            <small>Seleccione una especie.</small>
+          }
+
+        </div>
+
+        <div class="campo">
+
+          <label for="categoria">Categoría *</label>
+
+          <select id="categoria" formControlName="categoria">
+
+            <option value="">Seleccione una categoría</option>
+            <option value="abandonado">Animal abandonado</option>
+            <option value="herido">Animal herido</option>
+            <option value="maltratado">Animal maltratado</option>
+            <option value="extraviado">Animal extraviado</option>
+            <option value="otro">Otro</option>
+
+          </select>
+
+          @if (campoInvalido('categoria')) {
+            <small>Seleccione una categoría.</small>
+          }
+
+        </div>
+
+      </div>
+
+      <div class="campo">
+
+        <label for="descripcion">Descripción del caso *</label>
+
+        <textarea
+          id="descripcion"
+          formControlName="descripcion"
+          rows="4"
+          maxlength="1000"
+          placeholder="Describa las características del animal y el lugar donde fue encontrado.">
+        </textarea>
+
+        @if (campoInvalido('descripcion')) {
+          <small>La descripción debe tener al menos 10 caracteres.</small>
+        }
+
+      </div>
+
+      <div class="campo">
+
+        <label for="salud">Estado de salud *</label>
+
+        <textarea
+          id="salud"
+          formControlName="salud"
+          rows="3"
+          maxlength="500"
+          placeholder="Describa las condiciones de salud del animal.">
+        </textarea>
+
+        @if (campoInvalido('salud')) {
+          <small>Ingrese al menos 5 caracteres.</small>
+        }
+
+      </div>
+
+      <fieldset class="grupo-urgencia">
+
+        <legend>Nivel de urgencia *</legend>
+
+        <div class="opciones-urgencia">
+
+          <label class="opcion baja">
+            <input
+              type="radio"
+              formControlName="urgencia"
+              value="baja">
+            Baja
+          </label>
+
+          <label class="opcion media">
+            <input
+              type="radio"
+              formControlName="urgencia"
+              value="media">
+            Media
+          </label>
+
+          <label class="opcion alta">
+            <input
+              type="radio"
+              formControlName="urgencia"
+              value="alta">
+            Alta
+          </label>
+
+        </div>
+
+        @if (campoInvalido('urgencia')) {
+          <small>Seleccione el nivel de urgencia.</small>
+        }
+
+      </fieldset>
+
+      <div class="campo">
+
+        <label for="estado">Estado del rescate *</label>
+
+        <select id="estado" formControlName="estado">
+
+          <option value="Reportado">Reportado</option>
+          <option value="Rescatado">Rescatado</option>
+          <option value="En tratamiento">En tratamiento</option>
+          <option value="En adopción">En adopción</option>
+          <option value="Adoptado">Adoptado</option>
+
+        </select>
+
+      </div>
+
+      <div class="acciones-formulario">
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          [disabled]="guardando()"
+          (click)="limpiar()">
+
+          {{ id ? 'Restablecer' : 'Limpiar' }}
+
+        </button>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="guardando()">
+
+          {{ guardando()
+            ? 'Guardando...'
+            : id ? 'Actualizar reporte' : 'Guardar reporte' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  }
+
+</section>

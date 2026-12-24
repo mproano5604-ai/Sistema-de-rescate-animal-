@@ -1,0 +1,8 @@
+/* Sistema de diseño desarrollado en la Unidad III */
+@import './ui-kit.css';
+
+/* Configuración general de la aplicación */
+app-root {
+    display: block;
+    min-height: 100vh;
+}

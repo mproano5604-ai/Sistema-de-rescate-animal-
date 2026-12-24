@@ -1,0 +1,320 @@
+.encabezado-casos,
+.resultado,
+.fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.encabezado-casos {
+    margin-bottom: 25px;
+}
+
+.encabezado-casos h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--color-text);
+}
+
+.encabezado-casos p {
+    margin: 0;
+    color: #587084;
+}
+
+.encabezado-casos a {
+    text-decoration: none;
+}
+
+/* Buscador y filtros */
+
+.filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: end;
+    gap: 16px;
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 30px;
+}
+
+.campo-filtro {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 8px;
+}
+
+.campo-filtro label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.campo-filtro input,
+.campo-filtro select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccdee8;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    color: var(--color-text);
+    background: #fbfdff;
+}
+
+.campo-filtro input:focus,
+.campo-filtro select:focus {
+    outline: 2px solid var(--color-primary);
+}
+
+.resultado {
+    margin-bottom: 20px;
+}
+
+.resultado h3 {
+    font-size: 21px;
+    color: var(--color-text);
+}
+
+.resultado span {
+    background: var(--color-secondary);
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* Tarjetas de animales */
+
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.tarjeta-caso {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    padding: 23px;
+    border-radius: 16px;
+    border-top: 5px solid var(--color-primary);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease;
+    overflow-wrap: anywhere;
+}
+
+.tarjeta-caso:hover {
+    transform: translateY(-4px);
+}
+
+.cabecera-animal {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.imagen-animal {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    background: var(--color-secondary);
+    border-radius: 50%;
+    font-size: 36px;
+}
+
+.cabecera-animal h3 {
+    font-size: 23px;
+    margin: 0 0 5px;
+    color: var(--color-text);
+}
+
+.cabecera-animal p {
+    margin: 0;
+    color: #587084;
+    font-size: 14px;
+}
+
+.fila {
+    padding: 12px 0;
+    border-top: 1px solid #e5eff5;
+    font-size: 14px;
+}
+
+.etiqueta {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.baja {
+    background: #def6e8;
+    color: #17683e;
+}
+
+.media {
+    background: #fff1ce;
+    color: #805500;
+}
+
+.alta {
+    background: #ffe3e3;
+    color: #a52323;
+}
+
+.estado {
+    background: var(--color-secondary);
+    color: var(--color-text);
+}
+
+.texto-caso {
+    flex: 1;
+    border-top: 1px solid #e5eff5;
+}
+
+.texto-caso h4 {
+    margin: 14px 0 6px;
+    color: var(--color-text);
+}
+
+.texto-caso p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    color: #587084;
+}
+
+/* Acciones */
+
+.acciones {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.acciones > * {
+    flex: 1;
+}
+
+.boton-editar,
+.boton-eliminar {
+    text-align: center;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.boton-editar {
+    background: var(--color-primary-dark);
+}
+
+.boton-eliminar {
+    background: #c63845;
+}
+
+.boton-editar:hover,
+.boton-eliminar:hover {
+    filter: brightness(0.88);
+}
+
+/* Mensajes */
+
+.aviso-exito,
+.aviso-error,
+.sin-resultados {
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.aviso-exito {
+    background: #def6e8;
+    color: #17683e;
+}
+
+.aviso-error {
+    background: #ffe7e7;
+    color: #a52323;
+}
+
+.sin-resultados {
+    grid-column: 1 / -1;
+    background: white;
+    text-align: center;
+}
+
+/* Ventana de confirmación */
+
+.fondo-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 37, 54, 0.55);
+    display: grid;
+    place-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.ventana-modal {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.icono-alerta {
+    font-size: 45px;
+}
+
+.ventana-modal p {
+    line-height: 1.6;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 950px) {
+
+    .contenedor-tarjetas,
+    .filtros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+
+    .contenedor-tarjetas,
+    .filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .encabezado-casos {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .tarjeta-caso {
+        padding: 18px;
+    }
+
+    .resultado h3 {
+        font-size: 18px;
+    }
+
+    .filtros {
+        padding: 18px;
+    }
+}
