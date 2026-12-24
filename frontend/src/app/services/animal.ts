@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, isDevMode } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Animal } from '../models/animal';
@@ -11,7 +11,10 @@ export class AnimalService {
   private http = inject(HttpClient);
 
   // Dirección de la API REST
-  private apiUrl = 'http://127.0.0.1:3000/api/animales';
+  // Dirección de la API según el entorno
+private apiUrl = isDevMode()
+  ? 'http://127.0.0.1:3000/api/animales'
+  : 'https://sistema-de-rescate-animal-production.up.railway.app/api/animales';
 
   // Consultar todos los animales
   listarAnimales(): Observable<Animal[]> {
